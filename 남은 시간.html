@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>남은 시간</title>
+<meta name="claude:search" content="2026년 12월 14일 오전 8시(한국 시간)까지 남은 시간을 시간 단위 숫자 하나로만 보여주는 카운트다운 페이지. 검은 배경에 큰 숫자만 표시됩니다.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#fff;--fg:#111;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--fg:#fff;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#000;--fg:#fff;color-scheme:dark}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--fg);display:flex;align-items:center;justify-content:center;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif}
+#n{font-size:min(18vw,24vh);white-space:nowrap;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
+</style>
+</head>
+<body>
+<div id="n"></div>
+<script>
+var target=new Date("2026-12-14T08:00:00+09:00").getTime();
+function tick(){
+  var s=Math.max(0,Math.floor((target-Date.now())/1000));
+  var h=Math.floor(s/3600),m=Math.floor(s%3600/60),c=s%60;
+  function p(x){return String(x).padStart(2,"0")}
+  document.getElementById("n").textContent=h+":"+p(m)+":"+p(c);
+}
+tick();setInterval(tick,1000);
+</script>
+</body>
+</html>
